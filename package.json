@@ -1,0 +1,29 @@
+{
+  "name": "videos-storefront",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Video storefront with Dodo Payments checkout through Secure",
+  "main": "server.js",
+  "scripts": {
+    "test:performance": "node --test scripts/performance.test.mjs",
+    "test:thumbnails": "node --test scripts/thumbnail.test.mjs scripts/thumbnail-source.test.mjs",
+    "test:availability": "node --test scripts/availability.test.mjs",
+    "posters:generate": "node scripts/generate-posters.mjs",
+    "test:checkout": "node --test scripts/checkout.test.mjs scripts/paypal-label.test.mjs scripts/purchases.test.mjs",
+    "test:card2crypto": "node --test scripts/card2crypto.test.mjs",
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.758.0",
+    "@aws-sdk/s3-request-presigner": "^3.758.0",
+    "@noble/ed25519": "^3.1.0",
+    "@supabase/supabase-js": "^2.49.4",
+    "compression": "^1.8.2",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

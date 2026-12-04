@@ -1,0 +1,10 @@
+name = "storefront-keep-warm"
+main = "keep-warm-worker.js"
+compatibility_date = "2026-11-11"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+KEEP_WARM_ENABLED = "false"
+TARGET_ORIGINS = ""

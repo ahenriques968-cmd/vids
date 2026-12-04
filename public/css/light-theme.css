@@ -1,0 +1,203 @@
+/* Shared midnight-blue palette for the catalogue, watch page, dialogs and admin. */
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-deep: #1d4ed8;
+  --bg: #070d18;
+  --surface: #0d1626;
+  --surface-2: #111e32;
+  --surface-hover: #172a46;
+  --card: #0e192b;
+  --text: #edf4ff;
+  --muted: #9aacc5;
+  --stroke: rgba(148, 174, 214, .16);
+  --stroke-hover: rgba(96, 165, 250, .42);
+  --primary-soft: rgba(59, 130, 246, .14);
+  --primary-border: rgba(96, 165, 250, .42);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, .12);
+  --danger-border: rgba(251, 113, 133, .38);
+  --success: #4adea1;
+  --ok: #4adea1;
+  --info-bg: rgba(59, 130, 246, .12);
+  --info-border: rgba(96, 165, 250, .35);
+  --info-text: #bfdbfe;
+  --err-bg: rgba(251, 113, 133, .12);
+  --err-border: rgba(251, 113, 133, .38);
+  --err-text: #fecdd3;
+}
+
+html { color-scheme: dark; }
+body { background: radial-gradient(ellipse 75% 38% at 50% -12%, rgba(37, 99, 235, .2), transparent 72%), var(--bg); color: var(--text); }
+::selection { background: rgba(59, 130, 246, .38); color: #fff; }
+:focus-visible { outline-color: #60a5fa; }
+input, textarea, select { accent-color: var(--primary); }
+
+.site-header { background: rgba(7, 13, 24, .94); border-color: var(--stroke); box-shadow: 0 6px 24px rgba(0, 0, 0, .2); }
+.brand-name { color: var(--text); }
+.brand-icon { color: #fff; background: linear-gradient(145deg, #60a5fa, #2563eb); box-shadow: 0 5px 18px rgba(37, 99, 235, .28); }
+.badge-18 { color: #c4d4eb; background: var(--surface-2); border-color: var(--stroke); }
+.site-header .nav-telegram { color: #dbeafe !important; background: #10213a; border-color: rgba(96, 165, 250, .24); }
+.site-header .nav-telegram:hover { color: #fff !important; background: #17345a; border-color: var(--stroke-hover); }
+.nav-telegram svg { color: #60a5fa; }
+.nav-link, .topbar a { color: var(--text); background: var(--surface); border-color: var(--stroke); }
+.nav-link:hover, .topbar a:hover { color: #bfdbfe; background: var(--surface-hover); }
+
+.promo-banner { background: linear-gradient(125deg, #102443 0%, #0c192d 56%, #0a1424 100%); border-color: rgba(96, 165, 250, .42); box-shadow: 0 16px 42px rgba(0, 0, 0, .22), inset 0 1px rgba(191, 219, 254, .08); }
+.promo-banner::before { background: linear-gradient(90deg, transparent, rgba(96, 165, 250, .12), transparent); }
+.promo-title, .promo-price strong { color: #f4f8ff; }
+.promo-eyebrow { color: #93c5fd; }
+.promo-sub, .promo-comparison, .promo-price > span, .promo-price small { color: #b4c5de; }
+.promo-includes { color: #e1ebf9; }
+.promo-includes li::before, .promo-delivery { color: #64dfa8; }
+.promo-validity { color: #a9c9f5; }
+.promo-countdown { background: #0b1b30; border-color: rgba(96, 165, 250, .35); }
+.promo-countdown-label { color: #a9bfdc; }
+.promo-countdown strong { color: #93c5fd; }
+.promo-countdown.is-expired { border-color: var(--danger-border); background: var(--danger-soft); }
+.promo-countdown.is-expired .promo-countdown-label, .promo-countdown.is-expired strong { color: #fecdd3; }
+#promo-tg { color: var(--muted); }
+#promo-tg:hover { color: #bfdbfe; }
+
+.btn, .promo-btn, .btn-sm { color: var(--text); background: var(--surface-2); border-color: var(--stroke); }
+.btn:hover, .promo-btn:hover, .btn-sm:hover { color: #fff; background: var(--surface-hover); border-color: var(--stroke-hover); }
+.btn-primary, .btn-primary.btn-card-buy, .btn-card-buy, .promo-btn.primary, #btn-pay-instant, .btn-success-tg { color: #fff; background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: #3b82f6; box-shadow: 0 8px 24px rgba(37, 99, 235, .24); }
+.btn-primary:hover, .btn-primary.btn-card-buy:hover, .btn-card-buy:hover, .promo-btn.primary:hover, #btn-pay-instant:hover, .btn-success-tg:hover { color: #fff; background: linear-gradient(135deg, #60a5fa, #2563eb); border-color: #60a5fa; box-shadow: 0 10px 28px rgba(37, 99, 235, .32); }
+.btn-card-preview { color: #d4e2f7; background: #14233a; border-color: var(--stroke); }
+.btn-card-preview:hover { color: #fff; background: #1a3152; }
+.vcard .btn-telegram-block, .btn-support.btn-telegram, #btn-contact-tg.btn-telegram { color: #a9bfdc !important; background: transparent !important; }
+.vcard .btn-telegram-block:hover, .btn-support.btn-telegram:hover, #btn-contact-tg.btn-telegram:hover { color: #bfdbfe !important; background: rgba(59, 130, 246, .1) !important; }
+.btn-preview-link, .more-head a { color: #93c5fd; }
+.trust-bar { color: var(--muted); background: #0c1728; border-color: var(--stroke); }
+.trust-bar-item svg { fill: #60a5fa; }
+.toolbar, .price-row, .more-section { border-color: var(--stroke); }
+.toolbar-sub, .trust-footer-row, footer { color: var(--muted); }
+.search { color: var(--text); background: #0c1728; border-color: rgba(148, 174, 214, .24); }
+.search::placeholder { color: #8da2bf; }
+.search:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59, 130, 246, .18); }
+.search-icon { color: #9aacc5; }
+.chip, .vcard-tag { color: #bfdbfe; background: rgba(59, 130, 246, .12); border-color: rgba(96, 165, 250, .25); }
+.vcard-tag-dot { background: #60a5fa; box-shadow: 0 0 0 3px rgba(59, 130, 246, .16); }
+
+.vcard, .more-card { background: linear-gradient(160deg, #101d31, #0b1423); border-color: rgba(148, 174, 214, .18); box-shadow: 0 8px 24px rgba(0, 0, 0, .22); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.vcard:hover, .more-card:hover { border-color: rgba(96, 165, 250, .52); box-shadow: 0 16px 36px rgba(0, 0, 0, .35), 0 0 22px rgba(37, 99, 235, .1); }
+.vcard-title, .more-title { color: #edf4ff; }
+.vcard-description, .vcard-meta, .purchase-meta .vcard-meta-item, .instant-note { color: #a8bad2; }
+.purchase-meta svg { color: #60a5fa; }
+.price-row-amt, .pay-price, .pay-summary-price { color: #edf4ff; }
+.price-row-amt small, .pay-price small, .pay-summary-price small { color: #a8bad2; opacity: 1; }
+.price-row-old { color: #8296b1; }
+.instant-pill { color: #bfdbfe; background: rgba(59, 130, 246, .14); border-color: rgba(96, 165, 250, .35); }
+.badge-discount { color: #fff; background: #2563eb; }
+.badge-price, .more-price { color: #dbeafe; background: rgba(9, 20, 36, .94); border-color: rgba(96, 165, 250, .25); }
+.badge-price em, .vcard-ph-free .badge-price { color: #93c5fd; }
+.stock-badge { color: #dbeafe; background: rgba(7, 15, 28, .92); border-color: rgba(96, 165, 250, .34); }
+.stock-dot, .playing-dot { background: #4adea1; box-shadow: 0 0 0 3px rgba(74, 222, 161, .14); }
+
+.vcard-media, .vcard-media-inner, .vcard-media img, .vcard-media video, .more-thumb { background: #050b14; }
+.more-thumb-ph { color: #9aacc5; background: #0c1728; }
+.vcard-media-title { color: #fff; text-shadow: 0 1px 5px rgba(0, 0, 0, .95); }
+.grad-over { background: linear-gradient(180deg, rgba(3, 9, 18, .32), transparent 45%, rgba(3, 9, 18, .54)); }
+.play-circ, .vcard:hover .play-circ { background: linear-gradient(145deg, #60a5fa, #2563eb); box-shadow: 0 7px 22px rgba(37, 99, 235, .42); }
+.play-tri { border-left-color: #fff; }
+.tap-play, .vcard .badge-dur, .more-dur, .playing-badge { color: #fff; background: rgba(5, 12, 23, .9); border-color: rgba(191, 219, 254, .25); }
+.player-aspect, .js-inline-player:not([hidden]) { background: #030811; }
+.player-wrap, .pay-panel { color: var(--text); background: linear-gradient(160deg, #101d31, #0b1423); border-color: var(--stroke); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
+.player-meta { background: transparent; }
+.player-meta p, .pay-instant-note, .pay-receive-note { color: #a8bad2; }
+.pay-instant-note strong, .pay-receive-note strong { color: #65dfa9; }
+.skel { background: linear-gradient(90deg, #111e32, #1a2b43, #111e32); background-size: 200% 100%; }
+
+.dlg-modal[open], .success-card { color: var(--text); background: #0e192b; border-color: rgba(96, 165, 250, .24); box-shadow: 0 24px 72px rgba(0, 0, 0, .55); }
+dialog.dlg-modal::backdrop, .editor-overlay { background: rgba(2, 7, 15, .76); }
+.dlg-h, .pay-summary, .crypto-row { color: var(--text); background: #111e32; border-color: var(--stroke); }
+.dlg-b { color: #b4c5de; }
+.folder-offer-modal .dlg-b, .crypto-label, .pay-summary-title, .success-card h2 { color: var(--text); }
+.dlg-x, .btn-copy, .btn-success-copy { color: #d3e3f8; background: #14233a; border-color: var(--stroke); }
+.dlg-x:hover, .btn-copy:hover, .btn-success-copy:hover { color: #fff; background: #1b3457; border-color: var(--stroke-hover); }
+.pay-trust-note strong { color: #65dfa9; }
+#success-page { background: rgba(4, 10, 19, .96); }
+.success-card p { color: #b4c5de; }
+.success-spinner { border-color: rgba(96, 165, 250, .2); border-top-color: #60a5fa; }
+.success-product-link-row input { color: var(--text); background: #0b1423; border-color: var(--stroke); }
+.btn-success-tg.btn-success-bonus { color: #bfdbfe; background: rgba(59, 130, 246, .14); border-color: rgba(96, 165, 250, .35); box-shadow: none; }
+
+.login-box, .settings-card, .table-wrap, .editor-panel { color: var(--text); background: #0e192b; border-color: var(--stroke); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
+.field input, .field textarea, .field select, .settings-row input, .crypto-edit-row input { color: var(--text); background: #0a1423; border-color: rgba(148, 174, 214, .22); }
+.field input::placeholder, .field textarea::placeholder, .settings-row input::placeholder, .crypto-edit-row input::placeholder { color: #8296b1; }
+.field input:focus, .field textarea:focus, .settings-row input:focus, .crypto-edit-row input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59, 130, 246, .16); }
+.btn-sm { border: 1px solid var(--stroke); cursor: pointer; }
+.btn-edit { color: #bfdbfe; background: rgba(59, 130, 246, .13); border-color: rgba(96, 165, 250, .3); }
+.btn-danger { color: #fda4af; border-color: rgba(251, 113, 133, .38); }
+.btn-danger:hover { color: #fecdd3; background: rgba(251, 113, 133, .12); }
+tr:hover td { background: rgba(59, 130, 246, .07); }
+.badge-ok { color: #86efc0; background: rgba(74, 222, 161, .12); }
+.badge-off { color: #a8bad2; background: #14233a; }
+.upload-block { background: #0a1423; border-color: rgba(148, 174, 214, .28); }
+.upload-block.is-uploading { border-color: #60a5fa; }
+.upload-progress-bar { background: #1a2b43; }
+.upload-progress-fill { background: linear-gradient(90deg, #60a5fa, #2563eb); }
+.upload-progress-fill.done { background: #4adea1; }
+.save-overlay { background: rgba(5, 12, 23, .94); }
+.toast { color: var(--text); background: #0e192b; border-color: var(--stroke); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+.toast-error { color: #fecdd3; background: #29111c; border-color: rgba(251, 113, 133, .4); }
+
+/* Payment chooser and checkout advice share the same blue-black surfaces. */
+.payment-method-dialog { color: var(--text); background: #0d1829; border-color: rgba(96, 165, 250, .28); box-shadow: 0 24px 80px rgba(0, 0, 0, .62); }
+.payment-method-dialog::backdrop { background: rgba(1, 5, 12, .78); }
+.payment-method-close { color: #bfd0e8; background: #14233a; border-color: var(--stroke); }
+.payment-method-close:hover { color: #fff; background: #1c3557; }
+.payment-method-eyebrow { color: #93c5fd; }
+#payment-method-intro, .payment-method-note { color: #a8bad2; }
+.payment-method-summary { background: #111e32; border-color: var(--stroke); }
+.payment-method-price { color: #65dfa9; }
+.payment-method-option { color: #edf4ff; background: #111e32; border-color: var(--stroke); }
+.payment-method-option:hover { color: #fff; background: #172a46; border-color: rgba(96, 165, 250, .4); box-shadow: 0 5px 18px rgba(0, 0, 0, .2); }
+.payment-method-option:focus-visible, .payment-method-close:focus-visible { outline-color: #60a5fa; }
+.payment-method-copy > span { color: #a8bad2; }
+.payment-method-brands > span { color: #e4edfb; background: #0a1423; border-color: var(--stroke); }
+.payment-method-note strong { color: #edf4ff; }
+.payment-method-card { color: #dbeafe; background: rgba(37, 99, 235, .18); border-color: rgba(96, 165, 250, .38); }
+.payment-method-card:hover { background: rgba(37, 99, 235, .28); border-color: #60a5fa; }
+.payment-method-card .payment-method-icon { color: #fff; background: #2563eb; }
+.payment-method-card .payment-method-copy > span { color: #c3d8f5; }
+.payment-method-paypal { color: #dbeafe; background: #10213a; border-color: rgba(96, 165, 250, .28); }
+.payment-method-paypal:hover { background: #173253; border-color: #60a5fa; }
+.payment-method-paypal .payment-method-icon { color: #fff; background: #2563eb; }
+.payment-method-paypal .payment-method-copy > span { color: #b4c9e5; }
+.payment-method-telegram { color: #dbeafe; background: #0e2438; border-color: rgba(56, 189, 248, .26); }
+.payment-method-telegram:hover { background: #12324b; border-color: #38bdf8; }
+.payment-method-telegram .payment-method-icon { color: #fff; background: #168fc4; }
+.payment-method-telegram .payment-method-copy > span { color: #b4cde0; }
+.payment-method-recommended { background: #2563eb; }
+.payment-method-error { color: #fecdd3; background: #29111c; }
+.payment-method-binance-gift-card { color: #dbeafe; background: rgba(59, 130, 246, .14); border-color: rgba(96, 165, 250, .34); }
+.payment-method-binance-gift-card:hover { color: #fff; background: rgba(37, 99, 235, .24); border-color: #60a5fa; }
+.payment-method-binance-gift-card .payment-method-icon { color: #fff; background: #1d4ed8; }
+.payment-method-binance-gift-card .payment-method-copy > span { color: #b4c9e5; }
+.payment-gift-card-details { color: var(--text); background: #101f35; border-color: rgba(96, 165, 250, .32); }
+.payment-gift-card-details h3 { color: #dbeafe; }
+.payment-gift-card-help, .payment-gift-card-form label { color: #b4c5de; }
+.payment-gift-card-links a, .gift-card-no-match { color: #dbeafe; background: #14233a; border-color: rgba(96, 165, 250, .3); }
+.payment-gift-card-link:hover { color: #fff; background: #1b3457; border-color: #60a5fa; }
+.gift-card-action { color: #bfdbfe; }
+.payment-gift-card-reward { color: #dbeafe; background: rgba(59, 130, 246, .16); border-color: rgba(96, 165, 250, .35); }
+.payment-gift-card-form input { color: var(--text); background: #0a1423; border-color: var(--stroke-hover); }
+.payment-gift-card-form input::placeholder { color: #8296b1; }
+.payment-gift-card-send { color: #fff; background: #2563eb; border-color: #3b82f6; }
+.payment-gift-card-send:hover { color: #fff; background: #1d4ed8; }
+.payment-card-price-warning { color: #dbeafe !important; background: #10213a; border-color: rgba(96, 165, 250, .3); }
+.payment-card-advice, .payment-crypto-details { color: var(--text); background: #101f35; border-color: rgba(96, 165, 250, .32); }
+.payment-card-advice h3, .payment-crypto-details h3 { color: #dbeafe; }
+.payment-card-advice p, .payment-crypto-status { color: #b4c5de; }
+.payment-card-status { color: #dbeafe; background: rgba(59, 130, 246, .14); }
+.payment-card-spinner { border-color: rgba(147, 197, 253, .3); border-top-color: #60a5fa; }
+.payment-crypto-wallet { background: #0a1423; border-color: var(--stroke); }
+.payment-crypto-wallet strong { color: #dbeafe; }
+.payment-crypto-wallet code { color: #afc3df; }
+.payment-crypto-copy, .payment-crypto-back, .payment-card-back { color: #bfdbfe; background: #14233a; border-color: rgba(96, 165, 250, .32); }
+.payment-crypto-copy:hover, .payment-crypto-back:hover, .payment-card-back:hover { color: #fff; background: #1b3457; }
+.payment-card-continue { color: #fff; background: #2563eb; border-color: #2563eb !important; }
+.payment-card-advice-actions button:focus-visible { outline-color: #60a5fa; }
+
+[hidden] { display: none !important; }
