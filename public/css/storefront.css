@@ -731,24 +731,6 @@ body.payment-method-open { overflow: hidden; }
 .payment-method-binance-gift-card:hover { background: #ffedb0; border-color: #c7a33d; }
 .payment-method-binance-gift-card .payment-method-icon { color: #ffe082; background: #302919; }
 .payment-method-binance-gift-card .payment-method-copy > span { color: #705413; }
-.payment-gift-card-details { margin-top: .2rem; padding: 1rem; border: 1px solid #e5c766; border-radius: 12px; background: #fffaf0; }
-.payment-gift-card-details[hidden] { display: none; }
-.payment-gift-card-details h3 { margin: 0 0 .35rem; color: #302300; font-size: .98rem; }
-.payment-gift-card-help { margin: 0 0 .7rem; color: #526078; font-size: .76rem; line-height: 1.45; }
-.payment-gift-card-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
-.gift-card-no-match { grid-column: 1 / -1; margin: 0; padding: .65rem; border: 1px solid #e5c766; border-radius: 8px; background: #fff4cf; color: #604800; font-size: .74rem; line-height: 1.45; }
-.payment-gift-card-link { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .2rem; min-height: 56px; padding: .4rem .5rem; border: 1px solid #c79500; border-radius: 9px; background: #ffefad; color: #302300; font-size: .72rem; font-weight: 800; text-align: center; text-decoration: none; }
-.payment-gift-card-link:hover { color: #201700; background: #ffe083; border-color: #a97900; }
-.gift-card-denomination { font-size: .72rem; }
-.gift-card-action { color: #604800; font-size: .65rem; text-decoration: underline; text-underline-offset: 2px; }
-.payment-gift-card-reward { margin: 0 0 .75rem; padding: .65rem .75rem; border: 1px solid #d4a200; border-radius: 9px; background: #fff0b5; color: #473400; font-size: .76rem; font-weight: 800; line-height: 1.4; }
-.payment-gift-card-form { display: grid; gap: .4rem; margin-top: .85rem; }
-.payment-gift-card-form label { color: #526078; font-size: .74rem; font-weight: 700; }
-.payment-gift-card-form input { width: 100%; min-width: 0; min-height: 42px; padding: .6rem .7rem; border: 1px solid #b3bed0; border-radius: 8px; background: #fff; color: #172033; font: inherit; font-size: .78rem; }
-.payment-gift-card-form input::placeholder { color: #64748b; opacity: 1; }
-.payment-gift-card-send { min-height: 42px; padding: .55rem .75rem; border: 1px solid #a97900; border-radius: 9px; background: #f0b90b; color: #201700; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
-.payment-gift-card-send:hover { background: #ffd84d; }
-.payment-gift-card-back { margin-top: .6rem; }
 .payment-method-card { color: #312e81; background: #eef2ff; border-color: #c7d2fe; }
 .payment-method-card:hover { background: #e4eaff; border-color: #a5b4fc; }
 .payment-method-card .payment-method-icon { color: #fff; background: #4338ca; }

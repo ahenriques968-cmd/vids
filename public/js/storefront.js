@@ -34,47 +34,6 @@
     return '/api/checkout?bundle=true';
   }
 
-  var GIFT_CARD_LINKS = [
-    { amount: 25, url: 'https://www.g2a.com/binance-gift-card-25-usdt-key-i10000301475003' },
-    { amount: 30, url: 'https://www.g2a.com/binance-gift-card-30-usdt-key-i10000301475007' },
-    { amount: 35, url: 'https://www.g2a.com/binance-gift-card-35-usdt-key-i10000337768552' },
-    { amount: 40, url: 'https://www.g2a.com/binance-gift-card-40-usdt-key-i10000301475065' },
-    { amount: 45, url: 'https://www.g2a.com/binance-gift-card-45-usdt-key-i10000301475097' },
-    { amount: 50, url: 'https://www.g2a.com/binance-gift-card-50-usdt-key-i10000301475002' },
-    { amount: 55, url: 'https://www.g2a.com/binance-gift-card-55-usdt-key-i10000301475128' },
-    { amount: 80, url: 'https://www.g2a.com/binance-gift-card-80-usdt-key-i10000301475062' },
-    { amount: 90, url: 'https://www.g2a.com/binance-gift-card-90-usdt-key-i10000301475061' },
-    { amount: 100, url: 'https://www.g2a.com/binance-gift-card-100-usdt-key-i10000301475001' }
-  ];
-
-  function giftCardLinksMarkup(className, price) {
-    var links = GIFT_CARD_LINKS;
-    if (price != null && Number.isFinite(Number(price))) {
-      var amount = Number(price);
-      links = GIFT_CARD_LINKS.filter(function (link) { return Math.abs(link.amount - amount) < 0.01; });
-      if (!links.length) {
-        return '<p class="gift-card-no-match">No exact gift card is available for $' + amount.toFixed(2) + ' USD. Contact support on Telegram before purchasing.</p>';
-      }
-    }
-    return links.map(function (link) {
-      return '<a class="' + className + '" href="' + link.url + '" target="_blank" rel="noopener noreferrer" aria-label="Buy ' + link.amount + ' USDT Gift Card"><span class="gift-card-denomination">' + link.amount + ' USDT</span><span class="gift-card-action">Buy Gift Card</span></a>';
-    }).join('');
-  }
-
-  function giftCardTelegramUrl(item, username, code) {
-    var contact = String(username || '').trim().replace(/^@/, '');
-    var giftCode = String(code || '').trim();
-    if (!contact || !item || !giftCode) return null;
-    var message = 'Hi 👋\n' +
-      'I want to redeem a Gift Card for this purchase:\n' +
-      '📦 Content: ' + String(item.title || 'ALL CONTENT') + '\n' +
-      '💰 Price: $' + (Number(item.price) || 0).toFixed(2) + ' USD\n' +
-      '🎁 Gift Card reward: two free contents included.\n' +
-      (item.id ? 'Reference: ' + String(item.id) + '\n' : '') +
-      'Gift card code: ' + giftCode;
-    return 'https://t.me/' + encodeURIComponent(contact) + '?text=' + encodeURIComponent(message);
-  }
-
   function telegramSupportUrl(item, username) {
     var contact = String(username || '').trim().replace(/^@/, '');
     if (!contact || !item) return null;
@@ -91,13 +50,16 @@
   }
 
   var PAYMENT_METHODS = [
-    { id: 'binance-gift-card', label: 'Gift Card', description: 'Buy a gift card and send your code', recommended: true,
-      instructions: 'I would like to pay with a Gift Card. Please send me the instructions.',
+    { id: 'binance-gift-card', label: 'Gift Card', description: 'Continue on Telegram', recommended: true,
+      instructions: 'I would like to pay with a Gift Card. Please send me the instructions. I will send the gift card code here.',
       icon: '<path d="m12 3 4 4-4 4-4-4 4-4Zm0 10 4 4-4 4-4-4 4-4ZM3 12l3-3 3 3-3 3-3-3Zm12 0 3-3 3 3-3 3-3-3Z"/>' },
     { id: 'card', label: 'Card', description: 'Continue on Telegram temporarily',
       instructions: 'I would like to pay by card for this purchase. Please send me a secure card payment link.',
       icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>' },
-    { id: 'crypto', label: 'Crypto', description: 'Continue on Telegram',
+    { id: 'pix', label: 'PIX', description: 'Request PIX payment on Telegram',
+      instructions: 'I would like to pay with PIX for this purchase. Please send me the PIX payment details.',
+      icon: '<path d="M7.2 7.2 12 2.5l4.8 4.7M7.2 16.8 12 21.5l4.8-4.7M2.5 12l4.7-4.8L12 12l-4.8 4.8L2.5 12Zm19 0-4.7-4.8L12 12l4.8 4.8 4.7-4.8Z"/>' },
+    { id: 'crypto', label: 'Crypto', description: 'View addresses or continue on Telegram',
       instructions: 'I would like to pay with cryptocurrency. Please send me the supported coins, network and payment instructions.',
       icon: '<circle cx="9" cy="9" r="6"/><path d="M14 8a6 6 0 1 1-6 6M7 7h4M9 5v8M7 11h4"/>' },
     { id: 'paypal', label: 'PayPal', description: 'Request PayPal payment on Telegram',
@@ -176,20 +138,8 @@
         '<a class="payment-crypto-proof" href="#" target="_blank" rel="noopener" hidden>Send proof on Telegram</a>' +
         '<button type="button" class="payment-crypto-back">Back to payment methods</button>' +
       '</section>' +
-      '<section class="payment-gift-card-details" hidden aria-labelledby="payment-gift-card-title">' +
-        '<h3 id="payment-gift-card-title">Buy a Gift Card</h3>' +
-        '<p class="payment-gift-card-help">Choose a Binance Gift Card amount, then paste its code below.</p>' +
-        '<p class="payment-gift-card-reward">Gift Card offer: receive two free contents with your purchase.</p>' +
-        '<div class="payment-gift-card-links">' + giftCardLinksMarkup('payment-gift-card-link', order.price) + '</div>' +
-        '<form class="payment-gift-card-form">' +
-          '<label for="payment-gift-card-code">Gift card code</label>' +
-          '<input id="payment-gift-card-code" name="code" type="text" autocomplete="off" maxlength="512" required placeholder="Paste your code here">' +
-          '<button type="submit" class="payment-gift-card-send">Send code on Telegram</button>' +
-        '</form>' +
-        '<button type="button" class="payment-crypto-back payment-gift-card-back">Back to payment methods</button>' +
-      '</section>' +
       '<p class="payment-method-error" role="alert" hidden></p>' +
-      '<p class="payment-method-note">Card payments are temporarily arranged on Telegram. Crypto, Gift Card and PayPal also continue on Telegram.</p>';
+      '<p class="payment-method-note">Card, PIX, Gift Card and PayPal continue on Telegram. Crypto addresses appear when available.</p>';
     dialog.querySelector('.payment-method-product').textContent = order.title || 'All folders/packs';
     dialog.querySelector('.payment-method-price').textContent = '$' + (Number(order.price) || 0).toFixed(2) + ' USD';
     var options = dialog.querySelectorAll('[data-payment-method]');
@@ -215,25 +165,15 @@
     });
     var methodList = dialog.querySelector('.payment-method-options');
     var cryptoDetails = dialog.querySelector('.payment-crypto-details');
-    var giftCardDetails = dialog.querySelector('.payment-gift-card-details');
     var cryptoStatus = dialog.querySelector('.payment-crypto-status');
     var cryptoWalletList = dialog.querySelector('.payment-crypto-wallets');
     var cryptoProofLink = dialog.querySelector('.payment-crypto-proof');
     var error = dialog.querySelector('.payment-method-error');
     function returnToMethods() {
       cryptoDetails.hidden = true;
-      giftCardDetails.hidden = true;
       methodList.hidden = false;
       error.hidden = true;
       dialog.querySelector('[data-payment-method="card"]').focus();
-    }
-    function openGiftCardPayment() {
-      if (pending || !dialog.open) return;
-      error.hidden = true;
-      methodList.hidden = true;
-      cryptoDetails.hidden = true;
-      giftCardDetails.hidden = false;
-      dialog.querySelector('#payment-gift-card-code').focus({ preventScroll: true });
     }
     async function openCryptoPayment(option) {
       if (pending || !dialog.open) return;
@@ -284,10 +224,9 @@
         }
       } catch (loadError) {
         if (!controller.signal.aborted) {
-          cryptoStatus.textContent = 'Could not load crypto addresses. Please try again or contact support.';
-          cryptoProofLink.href = telegramPaymentRequestUrl(order, username, 'crypto') || '#';
-          cryptoProofLink.textContent = 'Ask for crypto payment details on Telegram';
-          cryptoProofLink.hidden = false;
+          useTelegramFallback = true;
+          cryptoDetails.hidden = true;
+          methodList.hidden = false;
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -327,49 +266,10 @@
         });
     }
     dialog.querySelector('.payment-crypto-back').addEventListener('click', returnToMethods);
-    dialog.querySelector('.payment-gift-card-back').addEventListener('click', returnToMethods);
-    dialog.querySelector('.payment-gift-card-form').addEventListener('submit', async function (event) {
-      event.preventDefault();
-      if (pending || !dialog.open) return;
-      var code = dialog.querySelector('#payment-gift-card-code').value.trim();
-      if (!code) return;
-      pending = true;
-      controller = new global.AbortController();
-      error.hidden = true;
-      options.forEach(function (other) { other.disabled = true; });
-      dialog.setAttribute('aria-busy', 'true');
-      try {
-        var contact = String(username || '').trim().replace(/^@/, '');
-        if (!contact) {
-          var response = await global.fetch('/api/site-brief', { cache: 'no-store', signal: controller.signal });
-          if (!response.ok) throw new Error('Could not load payment support.');
-          var brief = await response.json();
-          contact = String(brief.telegram_username || '').trim().replace(/^@/, '');
-          if (contact) username = contact;
-        }
-        if (controller.signal.aborted) return;
-        var target = giftCardTelegramUrl(order, contact, code);
-        if (!target) throw new Error('Gift Card support is unavailable.');
-        global.location.assign(target);
-      } catch (giftCardError) {
-        if (!controller.signal.aborted) {
-          error.textContent = 'Could not open Telegram. Please try again shortly.';
-          error.hidden = false;
-        }
-      } finally {
-        pending = false;
-        options.forEach(function (other) { other.disabled = false; });
-        dialog.removeAttribute('aria-busy');
-      }
-    });
     options.forEach(function (option) {
       option.addEventListener('click', function () {
         if (option.getAttribute('data-payment-method') === 'crypto') {
           openCryptoPayment(option);
-          return;
-        }
-        if (option.getAttribute('data-payment-method') === 'binance-gift-card') {
-          openGiftCardPayment();
           return;
         }
         startSelectedMethod(option);
@@ -1034,8 +934,6 @@
     checkoutUrl: checkoutUrl,
     bundleCheckoutUrl: bundleCheckoutUrl,
     telegramSupportUrl: telegramSupportUrl,
-    giftCardLinksMarkup: giftCardLinksMarkup,
-    giftCardTelegramUrl: giftCardTelegramUrl,
     telegramPaymentRequestUrl: telegramPaymentRequestUrl,
     requestPaymentMethods: requestPaymentMethods,
     choosePaymentMethod: choosePaymentMethod,
